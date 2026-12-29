@@ -24,8 +24,7 @@ class AuthController extends Controller
             ])->onlyInput('email');
         }
         $request->session()->regenerate();
-        return dd('Hola mundo');
-
+        return view('admin.home.home-view');
     }
 
 }
