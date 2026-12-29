@@ -14,7 +14,7 @@ class BuildingService
             ->orWhere('bui_code','like','%'.$search.'%');
         });
     
-        return $query->get();
+        return $query->paginate(10);
     }
 }
 

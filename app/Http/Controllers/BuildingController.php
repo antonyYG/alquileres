@@ -17,9 +17,9 @@ class BuildingController extends Controller
      */
     public function index()
     {
-        $data = $this->buildingService->getBuildings(request()->all());
+        $buildings = $this->buildingService->getBuildings(request()->all());
 
-        return view('admin.building.index', compact('data'));
+        return view('admin.building.index', compact('buildings'));
     }
 
     /**
