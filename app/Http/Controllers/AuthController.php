@@ -24,7 +24,16 @@ class AuthController extends Controller
             ])->onlyInput('email');
         }
         $request->session()->regenerate();
-        return view('admin.home.home-view');
+        return redirect()->intended(route('admin.home'));
+
+    }
+
+    public function logout(Request $request)
+    {
+        auth()->logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+        return redirect()->route('login');
     }
 
 }

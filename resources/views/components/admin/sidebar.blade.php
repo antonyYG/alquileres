@@ -8,7 +8,7 @@
         ],
         [
             'label' => 'Edificios',
-            'href' => '#',
+            'href' => route('admin.buildings.index'),
             'active' => request()->is('admin/buildings*'),
             'icon' => '<svg class="h-5 w-5 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21h18M5 21V5l7-3 7 3v16M9 8h.01M15 8h.01M9 12h.01M15 12h.01M10 21v-5h4v5"/></svg>',
         ],
