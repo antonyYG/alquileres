@@ -18,6 +18,12 @@
             'active' => request()->is('admin/commercial-spaces*'),
             'icon' => '<svg class="h-5 w-5 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16M4 21h16M8 7h2m4 0h2M8 11h2m4 0h2M9 21v-5h6v5"/></svg>',
         ],
+        [
+            'label' => 'Clientes',
+            'href' => route('admin.clients.index'),
+            'active' => request()->is('admin/clients*'),
+            'icon' => '<svg class="h-5 w-5 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16M4 21h16M8 7h2m4 0h2M8 11h2m4 0h2M9 21v-5h6v5"/></svg>',
+        ],
     ];
 @endphp
 
