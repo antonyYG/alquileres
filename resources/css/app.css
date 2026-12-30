@@ -7,3 +7,36 @@
     --font-sans: 'Montserrat', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+@keyframes admin-alert-countdown {
+    from { width: 100%; }
+    to { width: 0%; }
+}
+
+.admin-alert-countdown {
+    animation: admin-alert-countdown 5s linear forwards;
+}
+
+form[data-loading-form] [data-button-spinner],
+form[data-loading-form] [data-button-loading-label] {
+    display: none;
+}
+
+form[data-loading-form] [data-loading-submit]:disabled [data-button-label] {
+    display: none;
+}
+
+form[data-loading-form] [data-loading-submit]:disabled [data-button-loading-label] {
+    display: inline;
+}
+
+form[data-loading-form] [data-loading-submit]:disabled [data-button-spinner] {
+    display: inline-block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .admin-alert-countdown {
+        animation: none;
+        width: 0;
+    }
+}

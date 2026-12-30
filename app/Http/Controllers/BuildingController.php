@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreBuildingRequest;
+use App\Http\Requests\StoreCommercialSpacesRequest;
+use App\Http\Requests\UpdateBuildingRequest;
 use App\Models\Building;
 use App\Services\BuildingService;
 use Illuminate\Http\Request;
@@ -27,15 +30,17 @@ class BuildingController extends Controller
      */
     public function create()
     {
-        //
+        return view('admin.building.create');
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreBuildingRequest $request)
     {
-        //
+        $this->buildingService->createBuilding($request->validated());
+
+        return redirect()->route('admin.buildings.index')->with('success', 'Edificio registrado correctamente.');
     }
 
     /**
@@ -43,7 +48,17 @@ class BuildingController extends Controller
      */
     public function show(Building $building)
     {
-        //
+        $building->load('commercial_spaces');
+
+        return view('admin.building.show', compact('building'));
+    }
+
+    public function storeCommercialSpace(StoreCommercialSpacesRequest $request, Building $building)
+    {
+        $this->buildingService->createCommercialSpace($building, $request->validated());
+
+        return redirect()->route('admin.buildings.show', $building)
+            ->with('success', 'Espacio comercial registrado correctamente.');
     }
 
     /**
@@ -57,9 +72,11 @@ class BuildingController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Building $building)
+    public function update(UpdateBuildingRequest $request, Building $building)
     {
-        //
+        $this->buildingService->updateBuilding($building, $request->validated());
+
+        return redirect()->route('admin.buildings.index')->with('success', 'Edificio actualizado correctamente.');
     }
 
     /**

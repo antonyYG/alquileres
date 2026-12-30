@@ -9,6 +9,7 @@ class Building extends Model
 {
     protected $primaryKey = 'bui_id';
     protected $fillable = [
+        'bui_code',
         'bui_slug',
         'bui_name',
         'bui_address',
@@ -21,5 +22,8 @@ class Building extends Model
     ];
     public function commercial_spaces(): HasMany{
         return $this->hasMany(CommercialSpaces::class, 'bui_id', 'bui_id');
+    }
+    public function getRouteKeyName(): string{
+        return 'bui_slug';
     }
 }

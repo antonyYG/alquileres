@@ -12,11 +12,8 @@
                 </p>
             </div>
 
-            <a href="#"
-            class="inline-flex items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-slate-800">
-                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-                </svg>
+            <a href="{{ route('admin.buildings.create') }}" class="inline-flex items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-slate-800">
+                <span aria-hidden="true" class="text-lg leading-none">+</span>
                 Nuevo edificio
             </a>
         </div>
@@ -165,25 +162,22 @@
 
                         {{-- Botones alineados siempre abajo --}}
                         <div class="mt-auto flex items-center gap-2.5 pt-5">
-                            <a href="#"
+                            <a href="{{ route('admin.buildings.show', $building) }}"
                             class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-sm font-medium text-white transition hover:bg-slate-700">
-                                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12s3.75-7.5 9.75-7.5 9.75 7.5 9.75 7.5-3.75 7.5-9.75 7.5S2.25 12 2.25 12z" />
-                                    <circle cx="12" cy="12" r="3" />
-                                </svg>
+                                <i class="fa-solid fa-eye" aria-hidden="true"></i>
                                 Ver
                             </a>
 
-                            <a href="#"
-                            class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 transition hover:border-slate-400 hover:bg-slate-50">
-                                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z" />
-                                </svg>
+                            <button type="button" data-modal-open="edit-building-{{ $building->bui_id }}"
+                            class="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 transition hover:border-slate-400 hover:bg-slate-50">
+                                <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
                                 Editar
-                            </a>
+                            </button>
                         </div>
                     </div>
                 </article>
+
+                @include('admin.building.modals.edit-building', ['building' => $building])
             @empty
                 <div class="col-span-full rounded-xl border border-dashed border-slate-300 bg-slate-50 px-6 py-14 text-center">
                     <span class="font-mono text-xs uppercase tracking-[0.2em] text-slate-400">Sin registros</span>
