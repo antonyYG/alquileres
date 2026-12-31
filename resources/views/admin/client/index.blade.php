@@ -2,13 +2,6 @@
 
     <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
 
-        {{-- Alertas de éxito y errores --}}
-        @if (session('success'))
-            <div class="mb-5 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
-                {{ session('success') }}
-            </div>
-        @endif
-
         @if ($errors->any())
             <div class="mb-5 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
                 <ul class="list-disc space-y-1 pl-5">
@@ -59,6 +52,37 @@
             </div>
         </div>
 
+        <form action="{{ route('admin.clients.index') }}" method="GET"
+            class="mb-5 rounded-xl border border-sky-200 bg-white p-4 shadow-sm">
+            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_auto] lg:items-end">
+                <div>
+                    <x-admin-form-label for="cli_full_name">Nombre completo</x-admin-form-label>
+                    <x-admin-form-input id="cli_full_name" name="cli_full_name" :value="request('cli_full_name')"
+                        placeholder="Buscar por nombre" />
+                </div>
+
+                <div>
+                    <x-admin-form-label for="cli_dni">DNI</x-admin-form-label>
+                    <x-admin-form-input id="cli_dni" name="cli_dni" :value="request('cli_dni')"
+                        placeholder="Buscar por DNI" inputmode="numeric" />
+                </div>
+
+                <div>
+                    <x-admin-form-label for="cli_phone">Teléfono</x-admin-form-label>
+                    <x-admin-form-input type="tel" id="cli_phone" name="cli_phone" :value="request('cli_phone')"
+                        placeholder="Buscar por teléfono" inputmode="tel" />
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <x-admin-button type="submit">Filtrar</x-admin-button>
+                    <a href="{{ route('admin.clients.index') }}"
+                        class="inline-flex cursor-pointer items-center justify-center rounded-lg border border-sky-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 shadow-sm transition hover:bg-gray-50 focus:outline-none focus:ring-4 focus:ring-gray-200">
+                        Limpiar
+                    </a>
+                </div>
+            </div>
+        </form>
+
         <div class="overflow-hidden rounded-xl border border-sky-200 bg-white shadow-sm">
             <div class="overflow-x-auto">
                 <table class="min-w-full divide-y divide-slate-200 text-left text-sm">
@@ -99,11 +123,12 @@
 
                                 <td class="whitespace-nowrap px-4 py-4">
                                     @if ($client->cli_file_dni)
-                                        <a href="{{ Storage::url($client->cli_file_dni) }}" target="_blank" rel="noopener"
-                                            class="inline-flex items-center gap-1.5 rounded-md border border-sky-200 bg-sky-50/60 px-2.5 py-1 text-xs font-medium text-sky-800 transition hover:bg-sky-100">
-                                            <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
+                                        <x-admin-button type="button" variant="secondary"
+                                            data-modal-open="client-dni-{{ $client->client_id }}"
+                                            class="!gap-1.5 !px-2.5 !py-1 !text-xs">
+                                            <i class="fa-regular fa-image" aria-hidden="true"></i>
                                             Ver DNI
-                                        </a>
+                                        </x-admin-button>
                                     @else
                                         <span class="text-xs text-slate-400">Sin archivo</span>
                                     @endif
@@ -136,6 +161,21 @@
                     </tbody>
                 </table>
             </div>
+
+            @foreach ($clients as $client)
+                @if ($client->cli_file_dni)
+                    <x-admin-modal id="client-dni-{{ $client->client_id }}"
+                        title="DNI de {{ $client->cli_full_name }}"
+                        description="Documento de identidad del cliente."
+                        class="max-w-5xl">
+                        <div class="p-4 sm:p-6">
+                            <img src="{{ Storage::url($client->cli_file_dni) }}"
+                                alt="Documento de identidad de {{ $client->cli_full_name }}"
+                                class="mx-auto max-h-[75vh] w-auto max-w-full rounded-lg object-contain">
+                        </div>
+                    </x-admin-modal>
+                @endif
+            @endforeach
 
             @if ($clients->hasPages())
                 <div class="border-t border-slate-100 bg-slate-50/50 px-5 py-3">

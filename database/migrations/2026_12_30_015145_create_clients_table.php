@@ -20,7 +20,7 @@ return new class extends Migration
             $table->string('cli_province');
             $table->string('cli_district');
             $table->string('cli_address');
-            $table->string('cli_file_dni');
+            $table->string('cli_file_dni')->nullable();
             $table->string('cli_slug')->unique();
             $table->timestamps();
         });

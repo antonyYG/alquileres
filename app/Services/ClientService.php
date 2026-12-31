@@ -10,13 +10,13 @@ class ClientService
     {
         $query = Client::query();
 
-        $query->when($data['search'] ?? null, function($query, $search){
-            $query->where('cli_full_name','like',"%{$search}%")
-                  ->orWhere('cli_dni','like',"%{$search}%")
-                  ->orWhere('cli_phone','like',"%{$search}%");
-        });
+        foreach (['cli_full_name', 'cli_dni', 'cli_phone'] as $field) {
+            $query->when($data[$field] ?? null, function ($query, $value) use ($field) {
+                $query->where($field, 'like', "%{$value}%");
+            });
+        }
 
-        return $query->paginate(10);
+        return $query->paginate(10)->withQueryString();
 
     }
 
