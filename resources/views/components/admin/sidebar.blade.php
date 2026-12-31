@@ -24,6 +24,12 @@
             'active' => request()->is('admin/clients*'),
             'icon' => '<i class="fa-solid fa-users"></i>',
         ],
+        [
+            'label' => 'Contratos',
+            'href' => route('admin.contracts.index'),
+            'active' => request()->is('admin/contracts*'),
+            'icon' => '<i class="fa-solid fa-file-contract"></i>',
+        ],
     ];
 @endphp
 
